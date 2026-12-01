@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP Punts d'interès</title>
+
+    <!-- Llibreria Leaflet (CSS + JS). Deixa la variable global L disponible -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+    <!-- Estils propis de l'aplicació -->
+    <link rel="stylesheet" href="style/style.css">
+	<script src="script/app.js" type="module" ></script>
+</head>
+<body>
+
+    <header class="capcalera">
+        <h1>Punts d'interès</h1>a
+
+        <!-- Informació de la ciutat carregada (bandera, ciutat, habitants i temps).
+             S'omple des del JS un cop carregat el CSV -->
+        <div id="info-ciutat" class="info-ciutat">
+            <div id="info-bandera" class="info-bandera"></div>
+            <div id="info-poblacio" class="info-poblacio"></div>
+            <div id="info-temps" class="info-temps"></div>
+        </div>
+    </header>
+
+    <main class="contenidor">
+
+        <!-- ===================== PART INFORMACIÓ ===================== -->
+        <section class="panell-info">
+
+            <!-- Filtres de la llista -->
+            <div class="filtres">
+                <div class="filtres-fila">
+                    <div class="filtre">
+                        <label for="select-tipus">Tipus:</label>
+                        <!-- Inicialment buit: s'omple amb un Set de tipus des del JS -->
+                        <select id="select-tipus"></select>
+                    </div>
+
+                    <div class="filtre">
+                        <label for="select-ordenacio">Ordenació:</label>
+                        <select id="select-ordenacio">
+                            <option value="asc">Ascendent</option>
+                            <option value="desc">Descendent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <input type="text" id="filtre-nom" class="filtre-nom" placeholder="Filtrar per nom...">
+            </div>
+
+            <!-- Llistat de punts d'interès -->
+            <div id="llista-punts" class="llista-punts">
+                <p id="missatge-buit" class="missatge-buit">No hi ha informació a mostrar</p>
+            </div>
+
+            <!-- Peu: total d'elements i botó per netejar -->
+            <div class="peu-llista">
+                <p class="total">Número total: <span id="total-elements">0</span></p>
+                <button id="btn-netejar" class="btn-netejar" type="button">Netejar tot</button>
+            </div>
+
+            <!-- Zona per arrossegar el fitxer CSV -->
+            <div id="drop-zone" class="drop-zone">
+                <p>Arrossegar un fitxer CSV aquí per carregar la informació</p>
+            </div>
+
+            <!-- Missatges d'error (p. ex. "El fitxer no és csv") -->
+            <p id="missatge-error" class="missatge-error"></p>
+        </section>
+
+        <!-- ===================== PART MAPA ===================== -->
+        <section class="panell-mapa">
+            <div id="map"></div>
+        </section>
+
+    </main>
+ 
+</body>
+</html>
